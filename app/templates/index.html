@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Indian House Price Prediction</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#F4F7FB;
+    color:#222;
+}
+
+/* -------------------------------- */
+/* HERO SECTION */
+/* -------------------------------- */
+
+.hero{
+
+    height:350px;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.55),
+        rgba(0,0,0,0.55)
+    ),
+
+    url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1600');
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+    color:white;
+}
+
+.hero-content h1{
+
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+.hero-content p{
+
+    font-size:1.1rem;
+    opacity:0.9;
+}
+
+/* -------------------------------- */
+/* MAIN CONTAINER */
+/* -------------------------------- */
+
+.container{
+
+    width:92%;
+    max-width:1250px;
+
+    margin:auto;
+    margin-top:-70px;
+    margin-bottom:50px;
+}
+
+/* -------------------------------- */
+/* CARD */
+/* -------------------------------- */
+
+.main-card{
+
+    background:white;
+
+    border-radius:28px;
+
+    padding:40px;
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,0.08);
+}
+
+/* -------------------------------- */
+/* TITLE */
+/* -------------------------------- */
+
+.section-title{
+
+    font-size:1.7rem;
+
+    margin-bottom:30px;
+
+    color:#183B56;
+}
+
+/* -------------------------------- */
+/* GRID */
+/* -------------------------------- */
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(260px,1fr));
+
+    gap:22px;
+}
+
+/* -------------------------------- */
+/* INPUT FIELD */
+/* -------------------------------- */
+
+.field{
+
+    display:flex;
+    flex-direction:column;
+}
+
+.field label{
+
+    margin-bottom:8px;
+
+    font-weight:500;
+
+    color:#333;
+}
+
+.field input,
+.field select{
+
+    padding:14px;
+
+    border-radius:14px;
+
+    border:1px solid #D9DDE3;
+
+    outline:none;
+
+    transition:0.3s;
+
+    background:white;
+}
+
+.field input:focus,
+.field select:focus{
+
+    border-color:#1E3A5F;
+
+    box-shadow:
+    0 0 0 4px rgba(30,58,95,0.08);
+}
+
+/* -------------------------------- */
+/* BUTTON */
+/* -------------------------------- */
+
+.predict-btn{
+
+    margin-top:35px;
+
+    width:100%;
+
+    padding:18px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #1E3A5F,
+        #355C7D
+    );
+
+    color:white;
+
+    font-size:1rem;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.predict-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* -------------------------------- */
+/* RESULT CARD */
+/* -------------------------------- */
+
+.result-card{
+
+    margin-top:40px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #183B56,
+        #27548A
+    );
+
+    color:white;
+
+    border-radius:24px;
+
+    padding:35px;
+}
+
+.result-card h3{
+
+    font-size:1.3rem;
+}
+
+/* -------------------------------- */
+/* PRICE */
+/* -------------------------------- */
+
+.result-price{
+
+    font-size:3.2rem;
+
+    font-weight:700;
+
+    margin:18px 0;
+
+    color:#FFD166;
+}
+
+/* -------------------------------- */
+/* INSIGHTS */
+/* -------------------------------- */
+
+.insight-box{
+
+    margin-top:25px;
+}
+
+.insight{
+
+    background:rgba(255,255,255,0.12);
+
+    padding:14px 18px;
+
+    border-radius:14px;
+
+    margin-bottom:14px;
+
+    backdrop-filter:blur(8px);
+}
+
+/* -------------------------------- */
+/* MARKET STATS */
+/* -------------------------------- */
+
+.stats-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:18px;
+
+    margin-top:40px;
+}
+
+.stat-card{
+
+    background:#F8FAFD;
+
+    padding:24px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    border:1px solid #E4E8EE;
+}
+
+.stat-card h2{
+
+    color:#1E3A5F;
+
+    margin-bottom:10px;
+}
+
+.stat-card p{
+
+    color:#666;
+}
+
+/* -------------------------------- */
+/* FOOTER */
+/* -------------------------------- */
+
+.footer{
+
+    text-align:center;
+
+    margin:30px 0;
+
+    color:#666;
+}
+
+/* -------------------------------- */
+/* MOBILE */
+/* -------------------------------- */
+
+@media(max-width:768px){
+
+    .hero-content h1{
+
+        font-size:2rem;
+    }
+
+    .main-card{
+
+        padding:24px;
+    }
+
+    .result-price{
+
+        font-size:2.3rem;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<div class="hero">
+
+    <div class="hero-content">
+
+        <h1>🏠 Indian House Price Prediction</h1>
+
+        <p>
+            AI-powered Indian Real Estate Valuation System
+        </p>
+
+    </div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="container">
+
+<div class="main-card">
+
+<h2 class="section-title">
+
+Property Details
+
+</h2>
+
+<form method="POST">
+
+<div class="grid">
+
+<!-- City Type -->
+
+<div class="field">
+
+<label>City Type</label>
+
+<select name="CityType" required>
+
+<option value="Metro">Metro</option>
+<option value="Tier-2">Tier-2</option>
+<option value="Rural">Rural</option>
+
+</select>
+
+</div>
+
+<!-- Locality -->
+
+<div class="field">
+
+<label>Locality Type</label>
+
+<select name="LocalityType" required>
+
+<option value="Budget">Budget</option>
+<option value="Middle">Middle</option>
+<option value="Premium">Premium</option>
+
+</select>
+
+</div>
+
+<!-- BHK -->
+
+<div class="field">
+
+<label>BHK</label>
+
+<select name="BHK" required>
+
+<option value="1BHK">1BHK</option>
+<option value="2BHK">2BHK</option>
+<option value="3BHK">3BHK</option>
+<option value="4BHK">4BHK</option>
+
+</select>
+
+</div>
+
+<!-- Square Feet -->
+
+<div class="field">
+
+<label>Square Feet</label>
+
+<input
+type="number"
+name="SquareFeet"
+min="400"
+max="5000"
+required>
+
+</div>
+
+<!-- Furnishing -->
+
+<div class="field">
+
+<label>Furnishing</label>
+
+<select name="Furnishing" required>
+
+<option value="Unfurnished">
+Unfurnished
+</option>
+
+<option value="Semi-Furnished">
+Semi-Furnished
+</option>
+
+<option value="Fully-Furnished">
+Fully-Furnished
+</option>
+
+</select>
+
+</div>
+
+<!-- Parking -->
+
+<div class="field">
+
+<label>Parking Available</label>
+
+<select name="Parking">
+
+<option value="Yes">Yes</option>
+<option value="No">No</option>
+
+</select>
+
+</div>
+
+<!-- Property Age -->
+
+<div class="field">
+
+<label>Property Age</label>
+
+<input
+type="number"
+name="PropertyAge"
+min="0"
+max="50"
+required>
+
+</div>
+
+<!-- Nearby Metro -->
+
+<div class="field">
+
+<label>Nearby Metro</label>
+
+<select name="NearbyMetro">
+
+<option value="Yes">Yes</option>
+<option value="No">No</option>
+
+</select>
+
+</div>
+
+<!-- Nearby School -->
+
+<div class="field">
+
+<label>Nearby School</label>
+
+<select name="NearbySchool">
+
+<option value="Yes">Yes</option>
+<option value="No">No</option>
+
+</select>
+
+</div>
+
+<!-- Nearby Hospital -->
+
+<div class="field">
+
+<label>Nearby Hospital</label>
+
+<select name="NearbyHospital">
+
+<option value="Yes">Yes</option>
+<option value="No">No</option>
+
+</select>
+
+</div>
+
+<!-- Gated Security -->
+
+<div class="field">
+
+<label>Gated Security</label>
+
+<select name="GatedSecurity">
+
+<option value="Yes">Yes</option>
+<option value="No">No</option>
+
+</select>
+
+</div>
+
+<!-- Floor Number -->
+
+<div class="field">
+
+<label>Floor Number</label>
+
+<input
+type="number"
+name="FloorNumber"
+min="0"
+max="40"
+required>
+
+</div>
+
+<!-- Road Connectivity -->
+
+<div class="field">
+
+<label>Road Connectivity</label>
+
+<select name="RoadConnectivity">
+
+<option value="Poor">Poor</option>
+<option value="Average">Average</option>
+<option value="Good">Good</option>
+
+</select>
+
+</div>
+
+</div>
+
+<button class="predict-btn">
+
+🔍 Predict Property Price
+
+</button>
+
+</form>
+
+<!-- RESULT -->
+
+{% if prediction %}
+
+<div class="result-card">
+
+<h3>
+
+Predicted Property Value
+
+</h3>
+
+<div class="result-price">
+
+{{ prediction }}
+
+</div>
+
+<p>
+
+Estimated valuation based on Indian
+real-estate market patterns.
+
+</p>
+
+<div class="insight-box">
+
+{% for insight in insights %}
+
+<div class="insight">
+
+{{ insight }}
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endif %}
+
+<!-- STATS -->
+
+<div class="stats-grid">
+
+<div class="stat-card">
+
+<h2>Metro Cities</h2>
+
+<p>
+Highest appreciation and premium demand
+</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2>Tier-2 Growth</h2>
+
+<p>
+Fastest emerging real-estate investment zones
+</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2>AI Powered</h2>
+
+<p>
+Machine learning driven pricing intelligence
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+Indian House Price Prediction System • Machine Learning Project
+
+</div>
+
+</body>
+
+</html>
